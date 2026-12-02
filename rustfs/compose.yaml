@@ -1,0 +1,37 @@
+name: dbt_demo_rustfs
+services:
+  # Fixes permissions for the data directories before RustFS starts
+  rustfs_perms:
+    image: alpine:3.22
+    container_name: dbt-demo-rustfs
+    volumes:
+      - rustfs_data:/data
+    # RustFS runs as uid 10001 inside the official image, not 1000
+    command: chown -R 10001:10001 /data
+
+  rustfs:
+    image: rustfs/rustfs:1.0.0-rc.4-glibc
+    container_name: dbt-demo-rustfs-server
+    ports:
+      - "9000:9000" # S3 API endpoint
+      - "9001:9001" # Web Console admin UI
+    environment:
+      - RUSTFS_ADDRESS=0.0.0.0:9000
+      - RUSTFS_CONSOLE_ENABLE=true
+      - RUSTFS_CONSOLE_ADDRESS=0.0.0.0:9001
+      - RUSTFS_ACCESS_KEY=admin
+      - RUSTFS_SECRET_KEY=password1234
+    volumes:
+      - rustfs_data:/data 
+    depends_on:
+      rustfs_perms:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  rustfs_data:
+
+networks:
+  default:
+    external: true
+    name: dbt_demo_airflow-network

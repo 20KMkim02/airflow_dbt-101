@@ -1,0 +1,14 @@
+# Airflow logs
+airflow/logs/
+
+# Environment variables
+# .env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# dbt generated files
+target/
+dbt_packages/

@@ -1,0 +1,38 @@
+version: 2
+
+seeds:
+  - name: th_provinces            # ต้องตรงกับชื่อไฟล์ seeds/th_provinces.csv (ไม่ต้องมี .csv)
+    config:
+      # ชนิดคอลัมน์: ถ้าไม่กำหนด dbt จะเดาจากค่าใน CSV (latitude จะได้ double precision)
+      column_types:
+        latitude: numeric(9,6)
+        longitude: numeric(9,6)
+
+      # ---------------------------------------------------------------------
+      # ตัวอย่าง config เพิ่มเติม: เอา # ออกเพื่อลองใช้
+      # (ในไฟล์ .yml ไม่ต้องมี + นำหน้า; + ใช้เฉพาะใน dbt_project.yml)
+      # ---------------------------------------------------------------------
+
+      # schema: เปลี่ยน schema ที่ตารางนี้ไปอยู่
+      #   ถ้าไม่มี macro generate_schema_name จะได้ "<schema ใน profile>_seeds"
+      #   เช่น profile schema = analytics -> ได้ analytics_seeds
+      # schema: seeds
+
+      # alias: ตั้งชื่อตารางใน DB ให้ต่างจากชื่อไฟล์ CSV
+      #   ได้ตาราง ref_th_provinces แต่ใน model ยังเรียก {{ ref('th_provinces') }} ตามชื่อไฟล์เหมือนเดิม
+      # alias: ref_th_provinces
+
+      # delimiter: ตัวคั่นคอลัมน์ในไฟล์ (default คือ ",")
+      #   ใช้เมื่อไฟล์คั่นด้วย ; หรือ | เช่นไฟล์ที่ export จาก Excel บางภาษา
+      # delimiter: ";"
+
+      # quote_columns: ครอบชื่อคอลัมน์ด้วย "..." ตอนสร้างตาราง
+      #   ใช้เมื่อ header มีตัวพิมพ์ใหญ่หรือช่องว่าง เช่น "Province Name"
+      #   ถ้าไม่ quote Postgres จะแปลงเป็นตัวเล็กหมด และชื่อที่มีช่องว่างจะ error
+      #   header ของไฟล์นี้เป็นตัวเล็กและใช้ _ อยู่แล้ว จึงไม่จำเป็น
+      # quote_columns: true
+
+    columns:
+      - name: location_id
+        description: ISO 3166-2:TH code, also used as location_id in raw/staging
+        data_tests: [unique, not_null]

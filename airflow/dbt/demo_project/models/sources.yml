@@ -1,0 +1,6 @@
+sources:
+  - name: open_meteo
+    description: "Open Meteo air quality data"
+    database: "data"
+    schema: "raw"
+    loader: "open_meteo data from aqi_dag"

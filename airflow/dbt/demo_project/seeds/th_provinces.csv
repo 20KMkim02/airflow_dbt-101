@@ -1,0 +1,9 @@
+location_id,province_name_en,province_name_th,region,latitude,longitude
+TH-10,Bangkok,กรุงเทพมหานคร,Central,13.7563,100.5018
+TH-50,Chiang Mai,เชียงใหม่,North,18.7883,98.9853
+TH-40,Khon Kaen,ขอนแก่น,Northeast,16.4419,102.8360
+TH-30,Nakhon Ratchasima,นครราชสีมา,Northeast,14.9799,102.0977
+TH-34,Ubon Ratchathani,อุบลราชธานี,Northeast,15.2287,104.8564
+TH-20,Chon Buri,ชลบุรี,East,13.3611,100.9847
+TH-83,Phuket,ภูเก็ต,South,7.8804,98.3923
+TH-90,Songkhla,สงขลา,South,7.1898,100.5951

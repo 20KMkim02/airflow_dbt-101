@@ -1,0 +1,44 @@
+[0m15:48:42.864565 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a7a467230>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a7c2dbb10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a78b479d0>]}
+
+
+============================== 15:48:42.905298 | c92e2832-7429-48c7-b1c7-16b76d6195da ==============================
+[0m15:48:42.905298 [info ] [MainThread]: Running with dbt=1.12.6
+[0m15:48:42.905987 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'use_colors': 'True', 'invocation_command': 'dbt init demo_project --skip-profile-setup', 'no_print': 'None', 'introspect': 'True', 'printer_width': '80', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'log_format': 'default', 'static_parser': 'True', 'version_check': 'True', 'fail_fast': 'False', 'warn_error': 'None', 'empty': 'None', 'profiles_dir': '/home/yodsapat/all_project/demo_dbt_airflow/airflow/dbt', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'target_path': 'None', 'hints_enabled': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m15:48:42.955419 [debug] [MainThread]: Starter project path: /home/yodsapat/.local/share/uv/tools/dbt-core/lib/python3.14/site-packages/dbt/include/starter_project
+[0m15:48:42.965247 [info ] [MainThread]: Your new dbt project "demo_project" was created!
+Initialized new project in /home/yodsapat/all_project/demo_dbt_airflow/airflow/dbt/demo_project/demo_project
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m15:48:42.966036 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.24733768, "process_in_blocks": "38000", "process_kernel_time": 0.7789, "process_mem_max_rss": "152604", "process_out_blocks": "43880", "process_user_time": 3.297211}
+[0m15:48:42.966412 [debug] [MainThread]: Command `dbt init` succeeded at 15:48:42.966336 after 0.25 seconds
+[0m15:48:42.966741 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a788afa80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a78bee9f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x711a78b6d8c0>]}
+[0m15:48:42.967022 [debug] [MainThread]: Flushing usage events
+[0m15:48:59.482097 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m10:24:29.310888 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7725a0ff5d30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7725a2ba8f50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77259f8079d0>]}
+
+
+============================== 10:24:29.317852 | f99068a6-dc1b-444d-b0fa-f09e7a3dff4c ==============================
+[0m10:24:29.317852 [info ] [MainThread]: Running with dbt=1.12.6
+[0m10:24:29.318730 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'no_print': 'None', 'printer_width': '80', 'debug': 'False', 'empty': 'None', 'log_path': 'logs', 'fail_fast': 'False', 'target_path': 'None', 'profiles_dir': '/home/yodsapat/.dbt', 'use_experimental_parser': 'False', 'invocation_command': 'dbt docs serve --port 8081', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'introspect': 'True', 'use_colors': 'True', 'log_format': 'default', 'warn_error': 'None', 'quiet': 'False', 'hints_enabled': 'True', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'maximum_seed_size_mib': '1', 'write_json': 'True', 'static_parser': 'True'}
+[0m10:24:29.319342 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/yodsapat/all_project/demo_dbt_airflow/airflow/dbt/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m10:24:29.320396 [debug] [MainThread]: Resource report: {"command_name": "serve", "command_success": false, "command_wall_clock_time": 0.14372557, "process_in_blocks": "8", "process_kernel_time": 0.355618, "process_mem_max_rss": "118004", "process_out_blocks": "16", "process_user_time": 1.426918}
+[0m10:24:29.321015 [debug] [MainThread]: Command `dbt docs serve` failed at 10:24:29.320894 after 0.14 seconds
+[0m10:24:29.321368 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77259f84dba0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77259f67c710>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x77259f650c00>]}
+[0m10:24:29.321748 [debug] [MainThread]: Flushing usage events
+[0m10:24:30.376393 [debug] [MainThread]: An error was encountered while trying to flush usage events

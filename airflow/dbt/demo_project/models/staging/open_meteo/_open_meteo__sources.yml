@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: source_open_meteo
+    description: Raw Open-Meteo API responses, one row per location per fetch. Loaded by Airflow from RustFS.
+    schema: raw
+    config:
+      loaded_at_field: loaded_at
+      freshness:
+        warn_after: {count: 2, period: hour}
+        error_after: {count: 6, period: hour}
+    tables:
+      - name: weather
+        identifier: open_meteo_weather
+        description: ได้มาจาก API เส้นนี้ https://api.open-meteo.com/v1/forecast
+        columns: &raw_columns
+          - name: object_key
+            description: RustFS key (bucket "raw") the row was loaded from
+          - name: location_id
+            description: ISO 3166-2 province code, see seed th_provinces
+          - name: payload
+            description: Full API response for one location (jsonb)
+          - name: fetched_at
+            description: When Airflow called the API (UTC)
+          - name: loaded_at
+            description: When the row was inserted into Postgres
+
+      - name: air_quality
+        identifier: open_meteo_air_quality
+        description: ได้มาจาก API เส้นนี้ https://air-quality-api.open-meteo.com/v1/air-quality
+        columns: *raw_columns

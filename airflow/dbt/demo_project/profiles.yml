@@ -1,0 +1,21 @@
+demo_project:
+  target: docker
+  outputs:
+    docker:                         # สั่งจากใน container (ทาง 1)
+      type: postgres
+      host: dbt_demo_postgresql
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB') }}"
+      schema: public
+      threads: 4
+    local:                          # สั่งจาก WSL (ทาง 2)
+      type: postgres
+      host: localhost
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB') }}"
+      schema: public
+      threads: 4

@@ -1,0 +1,74 @@
+[project]
+name = "pdsc-airflow"
+version = "0.1.0"
+description = "PDSC Airflow DAGs, operators, and pipelines"
+requires-python = ">=3.14"
+dependencies = [
+    # Core Airflow 3 (stable as of April 22, 2026)
+    "apache-airflow==3.2.1",
+    "apache-airflow-providers-fab>=1.5",
+    "apache-airflow-providers-celery>=2.0.0",
+    "apache-airflow-providers-common-sql==1.34.0",
+    "apache-airflow-providers-postgres>=5.12",
+
+    # Modern data processing (2026 stack)
+    "polars==1.40.1",
+    "pandas==3.0.2",
+    "openpyxl==3.1.5",
+    "numpy==2.4.4",
+    "pyarrow==24.0.0",
+
+    # SQL & databases
+    "sqlmodel==0.0.38",
+    "psycopg[pool]==3.2.6",
+    "asyncpg==0.31.0",
+    "clickhouse-connect==0.15.1",
+
+    # HTTP & scraping
+    "requests==2.33.1",
+    "httpx==0.28.1",
+    "beautifulsoup4==4.14.3",
+
+    # Cloud & infrastructure
+    "boto3==1.42.97",
+    "apache-airflow-providers-amazon==9.25.0",
+    "apache-airflow-providers-http==6.0.2",
+    "apache-airflow-providers-smtp==2.4.5",
+
+    # Monitoring — StatsD client so AIRFLOW__METRICS__STATSD_ON can emit metrics
+    # to nso00-statsd-exporter (see apps/nso00/monitoring).
+    "statsd==4.0.1",
+
+    # astronomer
+    "astronomer-cosmos==1.15.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+    "pytest-timeout>=2.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+timeout = 30
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dags", "plugins", "include"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

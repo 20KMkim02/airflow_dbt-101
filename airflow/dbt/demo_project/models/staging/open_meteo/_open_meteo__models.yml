@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_open_meteo__weather_hourly
+    description: >
+      Hourly weather forecast, one row per location x fetch x forecast hour.
+      The same forecast_at appears in many fetches because each run re-forecasts the next 48h.
+    config:
+      tags: ["open_meteo", "weather"]
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "object_key || '|' || location_id || '|' || forecast_at"
+    columns:
+      # คอลัมน์ key ที่ใช้ร่วมกับ AQI: ตั้ง anchor ทีละตัว
+      - &col_location_id
+        name: location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('th_provinces')
+                field: location_id
+      - &col_object_key
+        name: object_key
+        data_tests: [not_null]
+      - &col_fetched_at
+        name: fetched_at
+        data_tests: [not_null]
+      - &col_forecast_at
+        name: forecast_at
+        description: Forecast hour (timestamptz)
+        data_tests: [not_null]
+      # คอลัมน์เฉพาะของ weather
+      - name: relative_humidity_2m
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+
+  - name: stg_open_meteo__air_quality_hourly
+    description: Hourly air quality forecast, one row per location x fetch x forecast hour.
+    config:
+      tags: ["open_meteo", "aqi"]
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "object_key || '|' || location_id || '|' || forecast_at"
+    columns:
+      - *col_location_id
+      - *col_object_key
+      - *col_fetched_at
+      - *col_forecast_at
+      # คอลัมน์เฉพาะของ AQI (ถ้าต้องการ) เพิ่มต่อได้ตรงนี้ เช่น
+      # - name: us_aqi
+      #   data_tests:
+      #     - value_between:
+      #         arguments: {min_value: 0, max_value: 500}
