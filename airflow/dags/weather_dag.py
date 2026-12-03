@@ -28,7 +28,7 @@ API_PARAMS = {
 
 @dag(
     dag_id="open_meteo_weather",
-    schedule="5 * * * *",  # :05 every hour; aqi runs at :10 so they don't seed at the same time
+    schedule="@hourly",  # :05 every hour; aqi runs at :10 so they don't seed at the same time
     start_date=datetime(2026, 10, 1),
     catchup=False,
     max_active_runs=1,
